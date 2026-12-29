@@ -8,5 +8,5 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('voop-sheets-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}).then(h=>h||fetch(e.request))))});
 `);
-fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({ id: './', name: 'Voop Sheets', short_name: 'Sheets', start_url: './', scope: './', display: 'standalone', background_color: '#f4f5f8', theme_color: '#f4f5f8', icons: [{ src: 'icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }] }));
+fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({ id: './', name: 'Voop Sheets', short_name: 'Sheets', start_url: './', scope: './', display: 'standalone', background_color: '#000000', theme_color: '#000000', icons: [{ src: 'icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }] }));
 console.log((html.length / 1e6).toFixed(2) + ' MB', v);

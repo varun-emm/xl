@@ -6,7 +6,7 @@
 <title>Voop Sheets</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sheets"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png"><link rel="manifest" href="manifest.webmanifest">
 <style>/*CSS*/</style>
 </head>
@@ -23,13 +23,13 @@
     <div id="grid"></div>
     <div id="chat" hidden>
       <div id="grab"><i></i></div>
-      <div class="ch"><b>Ask AI</b><button id="mdl"></button><button class="ic" id="cnew" aria-label="New chat"></button><button class="ic" id="cmin" aria-label="Collapse chat"></button></div>
+      <div class="ch"><button id="mdl"></button><button class="ic" id="cnew" aria-label="New chat"></button><button class="ic" id="cmin" aria-label="Collapse chat"></button></div>
       <div id="log"></div>
       <div class="ci"><textarea id="cin" rows="1" placeholder="Ask, or say what to change" enterkeyhint="send"></textarea><button id="send" aria-label="Send"></button></div>
     </div>
     <div id="bar"><span id="nm">A1</span><textarea id="fin" rows="1" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" aria-label="Cell contents"></textarea><span id="stat"></span><button class="ic" id="xcl" aria-label="Cancel edit" hidden></button><button class="ic" id="okb" aria-label="Save cell" hidden></button></div>
     <div id="keys" hidden></div>
-    <div id="tabs"><div id="tl"></div><button id="ask"><i></i><span>Ask AI</span></button></div>
+    <div id="tabs"><div id="tl"></div><button id="ask" aria-label="Chat with AI"><i></i><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 01-7.5 7.5H5l1.6-2.9A7.5 7.5 0 1120 11.5z"/></svg></button></div>
   </section>
   <div id="veil" hidden></div><div id="pop" hidden></div><div id="sheet" hidden role="dialog"></div>
   <div id="toast" hidden></div><div id="busy" hidden><i></i><span></span></div>
