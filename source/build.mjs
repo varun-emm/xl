@@ -1,0 +1,12 @@
+import { build } from 'esbuild'; import fs from 'fs'; import crypto from 'crypto';
+const r = await build({ entryPoints: ['src/app.js'], bundle: true, format: 'iife', minify: true, target: 'safari16.4', write: false, external: ['crypto', 'fs', 'stream'], legalComments: 'none', logLevel: 'warning' });
+const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'), css = fs.readFileSync('src/style.css', 'utf8');
+const html = fs.readFileSync('src/index.tpl.html', 'utf8').replace('/*CSS*/', () => css).replace('/*JS*/', () => js); fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/index.html', html);
+const v = crypto.createHash('sha1').update(html).digest('hex').slice(0, 8);
+fs.writeFileSync('dist/sw.js', `const V='voop-sheets-${v}',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('voop-sheets-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}).then(h=>h||fetch(e.request))))});
+`);
+fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({ id: './', name: 'Voop Sheets', short_name: 'Sheets', start_url: './', scope: './', display: 'standalone', background_color: '#f4f5f8', theme_color: '#f4f5f8', icons: [{ src: 'icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }] }));
+console.log((html.length / 1e6).toFixed(2) + ' MB', v);
